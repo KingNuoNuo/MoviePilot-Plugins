@@ -58,5 +58,20 @@
       "v1.5.6": "起播测试异常时降级放行，修复 ▶ 连片消失。原先单条起播测试抛异常会被 `asyncio.gather(return_exceptions=True)` 静默吞掉、结果里直接缺 key，客户端拿不到 key 就当非 STRM。现在异常条目集中记录，整批跑完后按「本批有任意一个 strm 实测能起播 → 按有 .strm 算 True」补结论（证明起播链路只是瞬时抽风）；整批没有一个能播则维持 False。若异常严重到整段降级都没跑成，按「有 .strm 即 True」兜底 —— 起播测试只是加分项，不该让一次抖动把 ▶ 整片收走。",
       "v1.5.7": "新增「跳过 STRM」开关（配合 App 设置页「播放 › STRM 播放」）：\n`GET /stream` 增加 `strm` 参数（默认 1）。客户端把它关掉时带 `strm=0`，插件不再优先走同名 `.strm` 的网盘直链，直接读原文件 —— 留给「怀疑 STRM 解析有问题、先确认原文件本身能不能播」这种排查场景。请求路径本身就是 `.strm` 时不受影响（那种文件只有几十字节，跳过解析必然播不了），照旧解析直链。默认行为不变，老客户端不受任何影响。"
     }
+  },
+  "EmbyMissingSubscribe": {
+    "name": "Emby 缺集订阅（TMDB）",
+    "description": "读取 Emby 现有单集，与 TMDB 已播集相差得到缺集，自动创建季度订阅。不依赖 Emby 的 /Shows/Missing（该接口要求 TheTVDB 抓取器），支持勾选 Emby 媒体库、单轮订阅上限、整季缺失跳过、异步扫描。",
+    "labels": "媒体库,订阅",
+    "version": "1.0.0",
+    "icon": "https://raw.githubusercontent.com/KingNuoNuo/MoviePilot-Plugins/main/icons/globalrank.png",
+    "author": "KingNuoNuo",
+    "author_url": "https://github.com/KingNuoNuo",
+    "level": 0,
+    "release": false,
+    "system_version": ">=3.0.0",
+    "history": {
+      "v1.0.0": "首个版本：用 Emby 现存集 与 TMDB 已播集求差集，自动订阅缺失季。设置页媒体库改为勾选式（读取各 Emby 服务器实际的剧集库），兼容旧的 emby-<库ID> 写法；缺集订阅按 (剧集, 季, 已播集号集合) 做签名去重；整季缺失默认跳过（可开关 subscribe_full_season）；单轮订阅上限 max_subscribe_per_scan（默认 20）；/scan 改为后台线程执行，进度用 /status 查；数据页按媒体库分组展示本次扫描结果。"
+    }
   }
 }
