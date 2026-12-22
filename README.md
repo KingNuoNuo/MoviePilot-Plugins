@@ -145,11 +145,11 @@ Add `https://github.com/KingNuoNuo/MoviePilot-Plugins` as a custom market source
 
 | 指标 | 近 14 天 |
 | --- | ---: |
-| 页面浏览量 | 34 |
-| 独立访客 | 22 |
-| 克隆次数 | 262 |
-| 独立克隆者 | 96 |
+| 页面浏览量 | 35 |
+| 独立访客 | 23 |
+| 克隆次数 | 292 |
+| 独立克隆者 | 102 |
 
-<sub>数据窗口 2026-12-07 ~ 2026-12-20 · 由 GitHub Actions 每日更新于 2026-12-21 · 来源：GitHub Traffic API（仅统计最近 14 天）</sub>
+<sub>数据窗口 2026-12-08 ~ 2026-12-21 · 由 GitHub Actions 每日更新于 2026-12-22 · 来源：GitHub Traffic API（仅统计最近 14 天）</sub>
 
 <!-- traffic:end -->
